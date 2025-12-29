@@ -1,0 +1,42 @@
+# single-node-values.yaml
+
+oap:
+  replicas: 1
+  image:
+    repository: skywalking.docker.scarf.sh/apache/skywalking-oap-server
+    tag: 10.3.0
+    pullPolicy: Never
+
+  env:
+    SW_OTEL_RECEIVER: "default"
+    SW_RECEIVER_ZIPKIN: "default"
+    SW_OTEL_RECEIVER_ENABLED_HANDLERS: "otlp-traces,otlp-metrics"
+    SW_OTEL_RECEIVER_ENABLED_OTEL_METRICS_RULES: "oap"
+    TZ: "Asia/Shanghai"
+
+  storageType: elasticsearch
+
+ui:
+  replicas: 1
+  image:
+    repository: skywalking.docker.scarf.sh/apache/skywalking-ui
+    tag: 10.3.0
+    pullPolicy: Never
+  env:
+    TZ: "Asia/Shanghai"
+
+elasticsearch:
+  image: "docker.elastic.co/elasticsearch/elasticsearch"
+  imageTag: "7.17.3"
+  imagePullPolicy: "Never"
+  enabled: true
+  replicas: 1
+  minimumMasterNodes: 1
+  # 针对单机环境，建议限制一下 ES 的资源，防止撑爆节点
+  resources:
+    requests:
+      memory: "2Gi"
+      cpu: "1000m"
+    limits:
+      memory: "2Gi"
+      cpu: "1"
